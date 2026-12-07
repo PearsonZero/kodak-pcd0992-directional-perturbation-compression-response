@@ -11,6 +11,14 @@ Jasmine Baetzel (2026d)
 
 ---
 
+## Research status — December 2026
+
+This repository preserves the historical Paper IV measurements. The manuscript, images, compression profiles and JSON measurement values are unchanged; this README has been corrected to match those records. See [CORRECTIONS.md](CORRECTIONS.md).
+
+The headline reductions compare perturbed Facebook outputs at 2048 × 1366 with original Facebook outputs at 768 × 512, per pixel. An ABC comparison condition at the same output resolution as the perturbed versions reached a similar mean paired reduction (48.93%), and at equal nominal export quality (Q60) most perturbed outputs had higher BPP than their originals. The reductions therefore cannot be attributed specifically to the covariance perturbation. BPP is not a measure of photographic fidelity, and no matched-fidelity comparison was made.
+
+---
+
 ## Overview
 
 This is the fourth paper in a measurement series on inter-channel covariance geometry in the Kodak Lossless True Color Image Suite (PCD0992).
@@ -19,27 +27,41 @@ The Kodak images occupy highly structured, image-specific covariance geometries 
 
 The perturbation operates in standard RGB pixel space upstream of any colorspace conversion. All 72 resulting images are standard files (JPEG, TIFF, or PNG) readable by any existing decoder without modification.
 
-For each of the 24 Kodak images, three independent perturbations were applied targeting the red, green, and blue channel axes respectively. All 72 perturbed versions were measured through Facebook's JPEG recompression pipeline alongside unmodified originals. A control condition using the same pipeline without covariance perturbation did not produce comparable BPP reduction. Resolution change and format conversion alone did not reproduce the observed compression response.
+For each of the 24 Kodak images, three independent perturbations were applied targeting the red, green, and blue channel axes respectively. All 72 perturbed versions were measured through Facebook's JPEG recompression pipeline alongside unmodified originals. An ABC comparison condition (24 images, returned at the same 2048 × 1366 output resolution as the perturbed versions) was also measured. Its exact preparation is not fully documented, so it is not treated here as a fully matched untreated control; its measured geometric displacement was small (mean 0.13°) compared with the directional set.
 
 ---
 
 ## Key Results
 
-| Metric | Original | Perturbed |
-|---|---|---|
-| Mean BPP (FB output) | 2.591 | 1.375 (all 72) · 1.155 (best of three) |
-| Signed quality spread, mean of (Q90 − Q60) (FB output) | 1.586 | 0.003 |
-| Full quality-ladder range, mean of (max − min across Q60/Q75/Q90) (FB output) | 1.586 | 0.017 |
-| Mean BPP reduction, best of three per image | — | 54.1% |
-| Mean BPP reduction, all 72 directional conditions | — | 45.9% |
-| Min BPP reduction (best of three) | — | 28.7% |
-| Max BPP reduction (best of three) | — | 86.3% |
+| Metric | Original | Perturbed | ABC comparison |
+|---|---|---|---|
+| Mean BPP (FB output) | 2.591 | 1.375 (all 72) · 1.155 (best of three) | 1.287 |
+| Signed quality spread, mean of (Q90 − Q60) (FB output) | 1.586 | 0.003 | — |
+| Full quality-ladder range, mean of (max − min across Q60/Q75/Q90) (FB output) | 1.586 | 0.017 | — |
+| Mean paired BPP reduction, best of three per image | — | 54.1% | — |
+| Mean paired BPP reduction, all directional conditions / all ABC images | — | 45.9% (72) | 48.9% (24) |
+| Min paired BPP reduction | — | 28.7% (best of three) | 41.7% |
+| Max paired BPP reduction | — | 86.3% (best of three) | 61.9% |
 
-*Reductions compare Q90 perturbed versions with the original PNG uploads (`OG_PNG_FB2`), per image, and are averaged across images. Quality spreads are in BPP and averaged per image (originals) or per directional version (perturbed); the signed spread can cancel positive and negative differences, so the full range is reported alongside it. Figures corrected December 2026 to match the published JSONs; the earlier table (54.5%, 29.1%, 86.6%, 0.002, 1.366) did not.
+*Reductions compare Q90 perturbed versions, and the ABC outputs, with the original PNG uploads (`OG_PNG_FB2`), per image, and are averaged across images. Quality spreads are in BPP and averaged per image (originals) or per directional version (perturbed); the signed spread can cancel positive and negative differences, so the full range is reported alongside it. Figures corrected December 2026 to match the published JSONs; the earlier table (54.5%, 29.1%, 86.6%, 0.002, 1.366) did not. Only 26 of the 72 directional Q90 outputs had lower BPP than their ABC counterpart.*
 
-Under the measured FB2 pipeline, all 72 perturbed versions produced lower output BPP than their corresponding originals. All perturbed versions maintained lower FB output BPP despite a 7.1× higher output pixel count (2048×1366 vs. 768×512). BPP is computed at each file's own output resolution, so the comparison is per pixel across different resolutions (2048×1366 perturbed vs. 768×512 original). In all 24 images (all 72 directional versions), perturbed versions exported at Q60 produced lower output BPP than originals exported at Q90 through the same pipeline.
+Under the measured FB2 pipeline, all 72 perturbed versions produced lower output BPP than the corresponding original PNG uploads. All perturbed versions maintained lower FB output BPP despite a 7.1× higher output pixel count (2048×1366 vs. 768×512). BPP is computed at each file's own output resolution, so the comparison is per pixel across different resolutions (2048×1366 perturbed vs. 768×512 original). In all 24 images (all 72 directional versions), perturbed versions exported at Q60 produced lower output BPP than originals exported at Q90 through the same pipeline.
 
-The geometric displacement persists through repeated lossy encoding, retaining 84–97% of the initial displacement after seven rounds of JPEG recompression.
+### Equal nominal export quality
+
+Comparing each perturbed version with the original exported at the same nominal JPEG quality, both passed through the same pipeline (perturbed outputs at 2048 × 1366, originals at 768 × 512, compared per pixel):
+
+| Export quality | Perturbed lower than original | Mean paired BPP change | Ratio of population means |
+|---|---|---|---|
+| Q60 | 13 of 72 | +14.7% | +12.2% |
+| Q75 | 59 of 72 | −12.9% | −14.9% |
+| Q90 | 72 of 72 | −50.2% | −51.0% |
+
+The mean paired change averages each perturbed-to-original ratio; the ratio of population means compares the two condition means, so the two can differ. At Q60, most perturbed outputs had higher BPP than their originals. Equal nominal quality settings do not imply equal perceptual fidelity, and no fidelity measurement was made.
+
+### Historical recompression experiment
+
+An earlier experiment reported that the geometric displacement was retained at 84–97% of its initial value after seven rounds of JPEG recompression. The generation-by-generation records are not included in this repository and are not available for independent verification, so this figure is reported as historical. The experiment is separate from the FB2 measurements here, which are single outputs downloaded from Facebook's pipeline, not repeated recompression.
 
 ---
 
@@ -48,6 +70,7 @@ The geometric displacement persists through repeated lossy encoding, retaining 8
 ```
 
 ├── README.md
+├── CORRECTIONS.md
 ├── directional-perturbation-manuscript.pdf
 ├── profiles/
 │   └── kodim01–kodim24_compression_profile.pdf (24 files, 3 pages each)
